@@ -88,49 +88,68 @@ We need to make a ssh connection to our server. If you are on Windows, I recomme
 
 Once logged in, activate your project virtual environment and cd into project directory. How to do this? Actually cPanel contains a useful hint: at the top of the page the command is displayed:
 
-Enter to the virtual environment. To enter to virtual environment, run the command: source /home/younamexy/virtualenv/polls.youname.xyz/3.7/bin/activate && cd /home/vallkaxy/polls.yourname.xyz
+----
+Enter to the virtual environment. To enter to virtual environment, run the command: source /home/yournamexy/virtualenv/polls.yourname.xyz/3.7/bin/activate && cd /home/yournamexy/polls.yourname.xyz
+----
 
 
-Just click on command which should look like this:
-source /home/younamexy/virtualenv/polls.youname.xyz/3.7/bin/activate && cd /home/vallkaxy/polls.yourname.xyz
+Just click on command and it will be copied to the clipboard.
 Paste the command to PuTTY terminal window and run it – now you are in your project directory and virtual environment is activated. First of all, let’s upgrade pip – run the command
+----
 pip install --upgrade pip
+----
+
 Now we can install python packages needed for the project. Remember, we have a list in  requirements.txt file. Run the following command:
+----
 pip install -r requirements.txt
+----
+
 After some busy work of the system, all needed packages are installed.
 
 ## First attempt to run
 
 You should already know that first we need to (re)create a database. For this, as you know, the following command needed:
 
+----
 python manage.py migrate
+----
+
 
 Run it. Most probably, you will get a long list of errors. The very last line contains the actual error, something like this:
+
+----
 django.core.exceptions.ImproperlyConfigured: SQLite 3.8.3 or later is required (found 3.7.17).
-Actually, this is good that we run into this error in the very first step. (If not and your migration completed successfully you still need to read further!). As you may remember, for local development you have used Sqlite server, built-in Python SQL server. This is completely fine for local development, but totally unacceptable for production server (and we are pretending to deploy to production server now). So luckily for us, Django doesn’t like the version of installed Sqlite server, so there is no other way than to switch to MySQL. (Traditionally Django uses PostgreSQL but in our case we have MySQL pre-installed, so we will use MySQL)
+
+----
+
+Actually, this is good that we run into this error in the very first step. (If not and your migration completed successfully you still need to read further!). As you may remember, for local development you have used SQlite server, built-in Python SQL server. This is completely fine for local development, but totally unacceptable for production server (and we are pretending to deploy to production server now). So luckily for us, Django doesn’t like the version of installed Sqlite server, so there is no other way than to switch to MySQL. (Traditionally Django uses PostgreSQL but in our case we have MySQL pre-installed, so we will use MySQL)
 
 So let’s return to cPanel and create a MySQL databse, using available tools.
 
-Creating MySQL database for the project
+## Creating MySQL database for the project
 
 This is easy. In cPanel, go to DATABASES – MySQL Database Wizard. Type in a name for a database. Let’s call it polls in order to be consistent. Cpanel automatically prefixes the database name with yournamexy_, so the full name will be yournamexy_polls. Click on Next Step, provide a name and a password for new database user (let’s give the user the same name:  yournamexy_polls).  Provide a password. Click Next. On Step 3 check ALL PRIVILEGES. Click Next.
 
 Don’t forget newly created password – we’ll need it in a minute.
 
-Creating settings-production.py file 
+## Creating settings-production.py file 
 
-Now we have to alter our settings.py file – change Sqlite database with MySQL. Hot will we do it?
+Now we have to alter our settings.py file – change SQlite database with MySQL. Hot will we do it?
 
 Updating the settings.py file is not a good idea. Yes, we can do it, directly on the server, but we won’t be able to use this file on a local computer. Usually a project has two or more settings.py files – one for dev server, one for production, possibly one for staging server. We will create a second file for production -  let’s call it settings-production.py
 
 I recommend to do it on your local machine and upload it on the server afterwards. So navigate ‘inner mysite/’ directory on you local machine. File settings.py should be there. Alongside this file create a new file settings-production.py. Put the following line at the top of the file:
 
+----
 from . settings import *
+----
+
 
 We simply import all settings from our existing settings.py file. Now we need to override some of them. Let’s do it one by one, to make things clear, what and why we are overriding.
 
 First of all, we need to change DATABASES. So add the following lines:
 
+----
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -140,6 +159,8 @@ DATABASES = {
         'HOST': 'localhost',
     }
 }  
+----
+
 
 (Replace  yournamexy_polls with your own name yor have created in previous step)
 
@@ -147,23 +168,32 @@ It’s not a good idea to hardcode the database password, so we will read it fro
 
 Upload the file to the server
 
-Running manage.py on production server
+## Running manage.py on production server
 
 How should we tell Django to use setting-production.py instead of settings.py? All we need is to set an environment variable DJANGO_SETTINGS_MODULE
 
 So run in ssh session:
 
+----
 export DJANGO_SETTINGS_MODULE=mysite.settings-production
+----
+
 
 Remember, we also need to set a variable for a password:
 
+----
 export POLLS_DB_PASSWORD=<your password>
+
+----
 
 (Use a password you have chosen when creating a database)
 
 Now we are ready to run migration in production environment. Run agan:
 
+----
 python manage.py migrate
+
+----
 
 Now it should finish successfully.
 Create a superuser:
