@@ -61,14 +61,19 @@ pic
 
 We will need requirements.txt file which should also live in root project directory -  polls.yourname.xyz. Most probably you have this file in you project directory on your local machine, so it is already uploaded to the server. But if there is no such file, you need to create it. For this, go to your project directory on your local machine, activate your project virtual environment (running command source /path/to/ENV/bin/activate or similar method), then run command:
 
+----
 pip freeze >  requirements.txt
+
+----
 
 This will create requirements.txt file. The content if this file should look something like this:
 
+----
 asgiref==3.2.3
 Django==3.0
 pytz==2019.3
 sqlparse==0.3.0
+----
 
 Numbers may differ, there may be more lines. It shouldn’t matter for now…
 
