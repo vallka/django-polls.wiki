@@ -1,4 +1,5 @@
-# How to deploy Django application to HostPresto!
+= How to deploy Django application to HostPresto!
+
 In this tutorial we will deploy Django Polls project from official Django tutorial to the HostPresto!
 
 If you have started learning Django framework, you should be familiar with this tutorial project. Moreover, you should have this project on your local machine up and running, using Django built-in development webserver. Now we will deploy this project to HostPresto!
@@ -15,7 +16,7 @@ Pic - <run tree cmd>
 
 Let’s start to set up our HostPresto! Environment.
 
-## Creating subdomain
+== Creating subdomain
 
 Suppose you have a domain registered with HostPresto! - yourname.xyz (BTW .xyz domains are the cheapest :). For this tutorial, we will create a subdomain polls.youname.xyz We think this is the most natural and straightforward method. Setting up the tutorial project in the root domain may pollute your space. You may also have some website sitting there already. Adding a subdirectory like www.youname.xyz/polls is less convenient, in our opinion. 
 
