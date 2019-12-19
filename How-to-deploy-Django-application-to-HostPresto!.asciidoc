@@ -82,7 +82,8 @@ HostPresto! Uses software from Passenger (https://www.phusionpassenger.com/) to 
 
 Select the latest Python version in the first field. It is 3.7.3 at the moment of writing. In Application root type in the directory name we have created in the previous step, relatin to your home directory – that is, just ‘polls.yourname.xyz’. Select  ‘polls.yourname.xyz’ as Application URL in the next line. Leave Application startup file and Application Entry point empty – the system will create this file by its own rules and let it do it. Last thing – it is sensible to name a log file (Passenger log file) – enter /home/yourname/polls.log
 
-Pic
+
+image::images/Django-polls-subdomains.png[subdomains]
 
 Click on CREATE
 
