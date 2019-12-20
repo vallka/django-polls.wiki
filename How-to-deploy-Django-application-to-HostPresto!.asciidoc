@@ -441,9 +441,9 @@ We don’t need them any more.
 
 In ssh terminal, run collectstatic again:
 
----
+----
 python manage.py collectstatic
----
+----
 
 Restart application and refresh application pages. Now you will see the same working application, and references to static files in page source will look exactly as on development server, e.g.:
 
