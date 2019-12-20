@@ -338,7 +338,7 @@ STATIC_URL = 'http://polls-static.yourname.xyz/'
 
 You may remember that settings.py already contains a line:
 
----
+----
 STATIC_URL = '/static/'
 ----
 
