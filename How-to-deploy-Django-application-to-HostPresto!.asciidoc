@@ -357,18 +357,18 @@ These commands are saved in bash history, so it will be easy to repeat them. (Yo
 
 Now run the following command:
 
----
+----
 python manage.py collectstatic
----
+----
 
 Type 'yes' if prompted
 
 
 After a while you will see:
 
----
+----
 132 static files copied to '/home/yournamexy/polls-static.yourname.xyz'
----
+----
 
 
 All static files from different subdirectories of polls project (including admin files) are now copied  to  '/home/yournamexy/polls-static.yourname.xyz/' directory. You can open it in File Manager and see it.
@@ -407,7 +407,7 @@ pip install whitenoise
 
 Next, edit settings.py – not settings-production.py, the main  settings.py file. WhiteNoise works equally well in development and production environments. Add a line to MIDDLEWARE:
 
----
+----
 MIDDLEWARE = [
  'django.middleware.security.SecurityMiddleware',
  'whitenoise.middleware.WhiteNoiseMiddleware',  # new
@@ -418,7 +418,7 @@ MIDDLEWARE = [
  'django.contrib.messages.middleware.MessageMiddleware',
  'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
----
+----
 
 (it should be placed directly after 'django.middleware.security.SecurityMiddleware' according to WhiteNoise documentation)
 
