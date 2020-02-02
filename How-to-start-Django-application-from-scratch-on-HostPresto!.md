@@ -26,18 +26,18 @@ In cPanel go to SOFTWARE section and select Setup Python App. Click on CREATE AP
 
 HostPresto! Uses software from Passenger (https://www.phusionpassenger.com/) to set up Python applications. The setup page isn’t very intuitive, in my opinion. But let’s use it anyway.
 
-Select the latest Python version in the first field. It is 3.7.3 at the moment of writing. In Application root type in the directory name we have created in the previous step, relatin to your home directory – that is, just ‘polls.yourname.xyz’. Select  ‘polls.yourname.xyz’ as Application URL in the next line. Leave Application startup file and Application Entry point empty – the system will create this file by its own rules and let it do it. Last thing – it is sensible to name a log file (Passenger log file) – enter /home/yourname/polls.log
+Select the latest Python version in the first field. It is 3.7.3 at the moment of writing. In Application root type in the directory name we have created in the previous step, relatin to your home directory – that is, just ‘start.yourname.xyz’. Select  ‘start.yourname.xyz’ as Application URL in the next line. Leave Application startup file and Application Entry point empty – the system will create this file by its own rules and let it do it. Last thing – it is sensible to name a log file (Passenger log file) – enter /home/yourname/start.log
 
-image::images/Django-polls-python-app.png[Create application]
+![Create application](images/Django-polls-python-app.png)
 
 
 Click on CREATE
 
 Click in START APP
 
-Again, point your browser to  http://polls.yourname.xyz (or refresh page if you still have it in one of the tabs). Now it should show something like this:
+Again, point your browser to  http://start.yourname.xyz (or refresh page if you still have it in one of the tabs). Now it should show something like this:
 
-image::images/Django-polls-python-itworks.png[It works]
+![It works](images/Django-polls-python-itworks.png)
 
 This means we have successfully created a virtual environment for our Python application.
 
