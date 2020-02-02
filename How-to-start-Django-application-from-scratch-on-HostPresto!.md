@@ -4,7 +4,7 @@ In this tutorial we will create a brand new Django application on HostPresto!
 
 Let’s start to set up our HostPresto! Environment.
 
-== Creating subdomain
+## Creating subdomain
 
 Suppose you have a domain registered with HostPresto! - yourname.xyz (BTW .xyz domains are the cheapest :). For this tutorial, we will create a subdomain start.youname.xyz We think this is the most natural and straightforward method. Setting up the tutorial project in the root domain may pollute your space. You may also have some website sitting there already. Adding a subdirectory like www.youname.xyz/polls is less convenient, in our opinion. 
 
