@@ -10,7 +10,9 @@ Suppose you have a domain registered with HostPresto! - yourname.xyz (BTW .xyz d
 
 Log in into cPanel and click on Subdomains in DOMAINS section. Enter ‘start’ into Subdomain field. Select your main domain (youname.xyz) from Domain dropdown. Document Root will be auto populated with ‘start.yourname.xyz’. Let’s accept the default value. Click Create.
 
-image::images/Django-polls-subdomains.png[subdomains]
+
+
+![subdomains](images/Django-polls-subdomains.png)[subdomains]
 
 Subdomain created. If you point your browser to http://start.yourname.xyz, most probably you will see a directory listing – something like this:
 
