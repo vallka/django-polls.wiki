@@ -1,0 +1,1 @@
+# How to starr Django application from scratch on HostPresto!
