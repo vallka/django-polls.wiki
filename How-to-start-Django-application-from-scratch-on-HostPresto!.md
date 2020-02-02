@@ -1,0 +1,1 @@
+# How to start Django application from scratch on HostPresto!
