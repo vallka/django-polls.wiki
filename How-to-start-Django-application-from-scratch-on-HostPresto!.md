@@ -12,7 +12,7 @@ Log in into cPanel and click on Subdomains in DOMAINS section. Enter ‘start’
 
 
 
-![subdomains](images/Django-polls-subdomains.png)[subdomains]
+![subdomains](images/Django-polls-subdomains.png)
 
 Subdomain created. If you point your browser to http://start.yourname.xyz, most probably you will see a directory listing – something like this:
 
