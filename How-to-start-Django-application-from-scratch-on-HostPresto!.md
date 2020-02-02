@@ -16,7 +16,7 @@ Log in into cPanel and click on Subdomains in DOMAINS section. Enter ‘start’
 
 Subdomain created. If you point your browser to http://start.yourname.xyz, most probably you will see a directory listing – something like this:
 
-image::images/Django-polls-subdomain-created.png[Index of]
+![Index of](images/Django-polls-subdomain-created.png)
 
 This is how an empty website looks like on HostPresto!
 
