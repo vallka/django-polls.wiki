@@ -50,17 +50,14 @@ We need to make a ssh connection to our server. If you are on Windows, I recomme
 
 Once logged in, activate your project virtual environment and cd into project directory. How to do this? Actually cPanel contains a useful hint: at the top of the page the command is displayed:
 
-----
-Enter to the virtual environment. To enter to virtual environment, run the command: source /home/yournamexy/virtualenv/polls.yourname.xyz/3.7/bin/activate && cd /home/yournamexy/polls.yourname.xyz
-----
+    Enter to the virtual environment. To enter to virtual environment, run the command: source /home/yournamexy/virtualenv/start.yourname.xyz/3.7/bin/activate && cd /home/yournamexy/start.yourname.xyz
 
 
 Just click on command and it will be copied to the clipboard.
 
 Paste the command to PuTTY terminal window and run it – now you are in your project directory and virtual environment is activated. First of all, let’s upgrade pip – run the command
-----
-pip install --upgrade pip
-----
+
+    pip install --upgrade pip
 
 #
 #
