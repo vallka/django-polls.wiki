@@ -59,6 +59,27 @@ Paste the command to PuTTY terminal window and run it – now you are in your pr
 
     pip install --upgrade pip
 
+Next, we will indtall Django:
+
+    pip install django
+
+We might need mysqlclient, so let's install it:
+
+    pip install mysqlclient
+
+I highly recommend to install WhiteNoise for managing static files, this will make life much easier:
+
+    pip install whitenoise
+
+To finalize set up, let's create requirements.txt:
+
+    pip freeze > requirements.txt
+
+This command will create requirements.txt file, which can be used to re-create environvent if needed. We don't need this file right now right here, but it's a good practice to have it at hand.
+
+
+
+
 #
 #
 #
