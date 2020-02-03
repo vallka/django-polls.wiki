@@ -41,6 +41,44 @@ Again, point your browser to  http://start.yourname.xyz (or refresh page if you 
 
 This means we have successfully created a virtual environment for our Python application.
 
+
+## Installing Python packages
+
+Once we have a virtual environment, we have to install needed packages. How to do this, is not particularly clear from cPanel web interface. Yes, we can do it directly in web interface (we need to type ‘requirements.txt’ - if we have this file in root subdirectory – in ‘Configuration files’  section, click ADD, then click ‘Run Pip install'), but we won’t do it this way. Let’s do it in traditional way, running shell command. We will need to use shell commands anyway, so let’s go to command line straight away.
+
+We need to make a ssh connection to our server. If you are on Windows, I recommend to use PuTTY program. Use your cPanel username and password (not client area password!) and change port 22 to 88 – HostPresto uses port 88 for ssh connection.
+
+Once logged in, activate your project virtual environment and cd into project directory. How to do this? Actually cPanel contains a useful hint: at the top of the page the command is displayed:
+
+----
+Enter to the virtual environment. To enter to virtual environment, run the command: source /home/yournamexy/virtualenv/polls.yourname.xyz/3.7/bin/activate && cd /home/yournamexy/polls.yourname.xyz
+----
+
+
+Just click on command and it will be copied to the clipboard.
+
+Paste the command to PuTTY terminal window and run it – now you are in your project directory and virtual environment is activated. First of all, let’s upgrade pip – run the command
+----
+pip install --upgrade pip
+----
+
+#
+#
+#
+#
+#
+#
+#
+
+
+
+
+
+
+
+
+
+
 ## Uploading project files.
 
 To upload files we will use any FTP client. You can find all needed information (FTP host, port, credentials) in FILES – FTP Accounts section of cPanel. Remember to use cPanel username and password (the ones you can find on your Welcome email), not HostPresto! Client area email/password. (You can also connect via SFTP using the same sPanel credentials. Please notice that you need to use port 88 for SFTP, not standard port 22. ) You can even use cPanel File Manage to upload files, but this is too cumbersome, in my opinion.
@@ -68,25 +106,6 @@ Numbers may differ, there may be more lines. It shouldn’t matter for now.
 Upload this file to root project directory (polls.yourname.xyz) if it is not already there.
 
 
-## Installing Python packages
-
-Once we have a virtual environment, we have to install needed packages. How to do this, is not particularly clear from cPanel web interface. Yes, we can do it directly in web interface (we need to type ‘requirements.txt’ - if we have this file in root subdirectory – in ‘Configuration files’  section, click ADD, then click ‘Run Pip install'), but we won’t do it this way. Let’s do it in traditional way, running shell command. We will need to use shell commands anyway, so let’s go to command line straight away.
-
-We need to make a ssh connection to our server. If you are on Windows, I recommend to use PuTTY program. Use your cPanel username and password (not client area password!) and change port 22 to 88 – HostPresto uses port 88 for ssh connection.
-
-Once logged in, activate your project virtual environment and cd into project directory. How to do this? Actually cPanel contains a useful hint: at the top of the page the command is displayed:
-
-----
-Enter to the virtual environment. To enter to virtual environment, run the command: source /home/yournamexy/virtualenv/polls.yourname.xyz/3.7/bin/activate && cd /home/yournamexy/polls.yourname.xyz
-----
-
-
-Just click on command and it will be copied to the clipboard.
-
-Paste the command to PuTTY terminal window and run it – now you are in your project directory and virtual environment is activated. First of all, let’s upgrade pip – run the command
-----
-pip install --upgrade pip
-----
 
 Now we can install python packages needed for the project. Remember, we have a list in  requirements.txt file. Run the following command:
 ----
