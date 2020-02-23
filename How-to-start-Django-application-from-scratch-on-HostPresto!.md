@@ -78,6 +78,15 @@ To finalize set up, let's create requirements.txt:
 This command will create requirements.txt file, which can be used to re-create environvent if needed. We don't need this file right now right here, but it's a good practice to have it at hand.
 
 
+## Creating a project
+
+Run the following command:
+
+    django-admin startproject start .
+
+(Please notice the dot at the end of command. This dot tells django-admin to create a project in the current directory. Otherwise it will create a subdirectory 'start' in the current directory - this is not what we want.)
+
+
 
 
 #
