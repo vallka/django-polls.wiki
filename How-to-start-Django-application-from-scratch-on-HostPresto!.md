@@ -90,20 +90,17 @@ Now let's try to create an app:
 
     python manage.py startapp start
 
-Run it. Most probably, you will get a long list of errors. The very last line contains the actual error, something like this:
+Most probably, you will get a long list of errors. The very last line contains the actual error, something like this:
 
-----
-django.core.exceptions.ImproperlyConfigured: SQLite 3.8.3 or later is required (found 3.7.17).
+    django.core.exceptions.ImproperlyConfigured: SQLite 3.8.3 or later is required (found 3.7.17).
 
-----
-
-Actually, this is good that we run into this error in the very first step. (If not and your migration completed successfully you still need to read further!). As you may remember, for local development you have used SQlite server, built-in Python SQL server. This is completely fine for local development, but totally unacceptable for production server (and we are pretending to deploy to production server now). So luckily for us, Django doesn’t like the version of installed SQlite server, so there is no other way than to switch to MySQL. (Traditionally Django uses PostgreSQL but in our case we have MySQL pre-installed, so we will use MySQL)
+Actually, this is good that we run into this error in the very first step. (If not and your command completed successfully you still need to read further!). As you may remember, for local development you may SQlite server, built-in Python SQL server. This is completely fine for local development, but totally unacceptable for production server (and we are pretending to create a production server now). So luckily for us, Django doesn’t like the version of installed SQlite server, so there is no other way than to switch to MySQL. (Traditionally Django uses PostgreSQL but in our case we have MySQL pre-installed, so we will use MySQL)
 
 So let’s return to cPanel and create a MySQL databse, using available tools.
 
 ## Creating MySQL database for the project
 
-This is easy. In cPanel, go to DATABASES – MySQL Database Wizard. Type in a name for a database. Let’s call it 'polls' in order to be consistent. cPanel automatically prefixes the database name with yournamexy_, so the full name will be 'yournamexy_polls'. Click on Next Step, provide a name and a password for new database user (let’s give the user the same name:  'yournamexy_polls').  Provide a password. Click Next. On Step 3 check ALL PRIVILEGES. Click Next.
+This is easy. In cPanel, go to DATABASES – MySQL Database Wizard. Type in a name for a database. Let’s call it 'start' in order to be consistent. cPanel automatically prefixes the database name with yournamexy_, so the full name will be 'yournamexy_start'. Click on Next Step, provide a name and a password for new database user (let’s give the user the same name:  'yournamexy_start').  Provide a password. Click Next. On Step 3 check ALL PRIVILEGES. Click Next.
 
 Don’t forget newly created password – we’ll need it in a minute.
 
