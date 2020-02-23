@@ -269,6 +269,7 @@ startapp/admin.py
     admin.site.register(Contact)
 
 In console, run following commands:
+
     python manage.py makemigrations
     python manage.py migrate
 
