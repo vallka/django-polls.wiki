@@ -86,6 +86,75 @@ Run the following command:
 
 (Please notice the dot at the end of command. This dot tells django-admin to create a project in the current directory. Otherwise it will create a subdirectory 'start' in the current directory - this is not what we want.)
 
+## Configuring passenger_wsgi.py
+
+Return to cPanel – Setting Python App page. 
+You will see that Application startup file and Application Entry point fields are populated now. 
+Application startup file is called passenger_wsgi.py.  Find this file in the root folder of our project. Open it in File Manager. It should look like this:
+
+----
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+def application(environ, start_response):
+    start_response('200 OK', [('Content-Type', 'text/plain')])
+    message = 'It works!\n'
+    version = 'Python %s\n' % sys.version.split()[0]
+    response = '\n'.join([message, version])
+    return [response.encode()]
+----
+
+We don’t need all this. So delete the content and replace it with the following:
+
+----
+import os
+
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysite.settings-production')
+application = get_wsgi_application()
+----
+
+(if you have cloned my GitHub project, you should have a file called  passenger_wsgi.py.sample. It is called .sample on purpose – the system will auto-create this file for us, so initial content would be overwriten anywat. So rename the files or copy-paste the content from  passenger_wsgi.py.sample to  passenger_wsgi.py)
+As you can see,  DJANGO_SETTINGS_MODULE variable is set here. We also need to set out db password. We can do it here as well (what is not a very good idea if we going to check in this file to GitHub), or set up POLLS_DB_PASSWORD variable in cPanel. What we’ll do in Environment variables section of Python Application page. Click ADD VARIABLE, type in  POLLS_DB_PASSWORD and your password, click done. Then click SAVE on top of the page. Finally, click RESTART
+Point your browser to  http://polls.yourname.xyz and refresh page. Most probably you will see:
+
+----
+DisallowedHost at /
+
+Invalid HTTP_HOST header: 'polls.yourname.xyz'. You may need to add 'polls.yourname.xyz' to ALLOWED_HOSTS.
+----
+
+Thankfully, the message is very clear. ALLOWED_HOSTS = [] in settings.py, what is fine for development. Now we need to override this settings for production. Open settings-production.py file and add the line:
+
+----
+ALLOWED_HOSTS = ['polls.yourname.xyz']
+----
+
+(Replace 'yourname.xyz' with your actual subdomain)
+
+RESTART application again
+
+----
+Page not found (404)
+Request Method: 	GET
+Request URL: 	http://polls.yourname.xyz/
+----
+
+Ok, this is expected. Remember, this is no ‘/’ path defined in urlpatterns in urls.py (unless you have added it of course). Navigate to  http://polls.yourname.xyz/polls - 
+
+----
+No polls are available. 
+----
+
+This is exactly what we expected to see. Navigate to 
+
+http://polls.vallka.xyz/admin
+
+You can log in using superuser username and password and create some polls now.
+
 
 # Creating an app
     python manage.py startapp start
@@ -247,75 +316,6 @@ python manage.py createsuperuser
 ----
 
 Now we need to finish configuring the Python applications
-
-== Configuring passenger_wsgi.py
-
-Return to cPanel – Setting Python App page. 
-You will see that Application startup file and Application Entry point fields are populated now. 
-Application startup file is called passenger_wsgi.py.  Find this file in the root folder of our project. Open it in File Manager. It should look like this:
-
-----
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(__file__))
-
-def application(environ, start_response):
-    start_response('200 OK', [('Content-Type', 'text/plain')])
-    message = 'It works!\n'
-    version = 'Python %s\n' % sys.version.split()[0]
-    response = '\n'.join([message, version])
-    return [response.encode()]
-----
-
-We don’t need all this. So delete the content and replace it with the following:
-
-----
-import os
-
-from django.core.wsgi import get_wsgi_application
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysite.settings-production')
-application = get_wsgi_application()
-----
-
-(if you have cloned my GitHub project, you should have a file called  passenger_wsgi.py.sample. It is called .sample on purpose – the system will auto-create this file for us, so initial content would be overwriten anywat. So rename the files or copy-paste the content from  passenger_wsgi.py.sample to  passenger_wsgi.py)
-As you can see,  DJANGO_SETTINGS_MODULE variable is set here. We also need to set out db password. We can do it here as well (what is not a very good idea if we going to check in this file to GitHub), or set up POLLS_DB_PASSWORD variable in cPanel. What we’ll do in Environment variables section of Python Application page. Click ADD VARIABLE, type in  POLLS_DB_PASSWORD and your password, click done. Then click SAVE on top of the page. Finally, click RESTART
-Point your browser to  http://polls.yourname.xyz and refresh page. Most probably you will see:
-
-----
-DisallowedHost at /
-
-Invalid HTTP_HOST header: 'polls.yourname.xyz'. You may need to add 'polls.yourname.xyz' to ALLOWED_HOSTS.
-----
-
-Thankfully, the message is very clear. ALLOWED_HOSTS = [] in settings.py, what is fine for development. Now we need to override this settings for production. Open settings-production.py file and add the line:
-
-----
-ALLOWED_HOSTS = ['polls.yourname.xyz']
-----
-
-(Replace 'yourname.xyz' with your actual subdomain)
-
-RESTART application again
-
-----
-Page not found (404)
-Request Method: 	GET
-Request URL: 	http://polls.yourname.xyz/
-----
-
-Ok, this is expected. Remember, this is no ‘/’ path defined in urlpatterns in urls.py (unless you have added it of course). Navigate to  http://polls.yourname.xyz/polls - 
-
-----
-No polls are available. 
-----
-
-This is exactly what we expected to see. Navigate to 
-
-http://polls.vallka.xyz/admin
-
-You can log in using superuser username and password and create some polls now.
 
 == Static Files
 
