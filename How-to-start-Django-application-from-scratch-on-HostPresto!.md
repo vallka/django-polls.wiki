@@ -213,6 +213,69 @@ Much better!
 
 This is what WhiteNoise does for us - no need to run collectstatic command. All static files are being served directly from Python server.
 
+Next thing we need to migrate the database. We didn't write a single line of code yet, but Django did a lot for us. So let's migrate:
+
+    python manage.py migrate
+
+Let's create a superuser:
+
+    python manage.py createsuperuser
+
+Now you can log in to admin page.
+
+## Creating some meaningfull app
+
+Ok, let's create something meaningfull. Let it be a simple Contact list. 
+
+First of all, we need to create a model. Let's open a nearly empty file startapp/models.py and add some content. A very simple Contact model:
+
+startapp/models.py
+
+    from django.db import models
+    
+    # Create your models here.
+    class Contact(models.Model):
+        forename = models.CharField(max_length=100)
+        surname = models.CharField(max_length=100)
+        email = models.EmailField(max_length=100)
+
+We need to update settings.py one more time. We need to add our app, startapp, to INSTALLED_APP
+
+
+start/settings.py
+
+    ...
+    INSTALLED_APPS = [
+        'django.contrib.admin',
+        'django.contrib.auth',
+        'django.contrib.contenttypes',
+        'django.contrib.sessions',
+        'django.contrib.messages',
+        'django.contrib.staticfiles',
+    
+        'startapp',   #new
+    ]
+    ...
+
+
+Let's add our new model to admin part. Add these lines to startapp/admin.py
+
+startapp/admin.py
+
+    from django.contrib import admin
+    
+    # Register your models here.
+    from .models import Contact
+    admin.site.register(Contact)
+
+In console, run following commands:
+
+    python manage.py makemigrations
+    python manage.py migrate
+
+sadsad
+
+
 
 
 
