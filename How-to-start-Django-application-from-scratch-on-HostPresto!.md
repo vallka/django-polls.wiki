@@ -180,8 +180,11 @@ Reolace it with the following:
 
 RESTART application again
 
+Refresh http://start.yourname.xyz page:
+
 ![success](images/django-success.png)
 
+Congratulations! Our first Django application is up and running!
 
 ----
 Page not found (404)
