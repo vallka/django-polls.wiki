@@ -230,6 +230,7 @@ Ok, let's create something meaningfull. Let it be a simple Contact list.
 First of all, we need to create a model. Let's open a nearly empty file startapp/models.py and add some content. A very simple Contact model:
 
 startapp/models.py
+
     from django.db import models
     
     # Create your models here.
@@ -238,6 +239,7 @@ startapp/models.py
         surname = models.CharField(max_length=100)
         email = models.EmailField(max_length=100)
 
+asdasd
 
 
 
