@@ -104,6 +104,30 @@ This is easy. In cPanel, go to DATABASES – MySQL Database Wizard. Type in a na
 
 Don’t forget newly created password – we’ll need it in a minute.
 
+## Configuring Django to use MySQL
+
+In file manager, navigate to /home/yournamexy/start.yourname.xyz/start. This subdirectory should contaim settings.py file. Open this file in editor and add the following lines:
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': 'yournamexy_start',
+            'USER': 'yournamexy_start',
+            'PASSWORD': os.environ['START_DB_PASSWORD'],
+            'HOST': 'localhost',
+        }
+    }  
+
+(Replace  yournamexy_start with your own name yor have created in previous step)
+
+It’s not a good idea to hardcode the database password, so we will read it from environment variable.
+
+So, return to console and  set a variable for a password:
+
+   export START_DB_PASSWORD=<your password>
+
+(Use a password you have chosen when creating a database)
+
 
 
 
@@ -247,47 +271,6 @@ from . settings import *
 
 
 We simply import all settings from our existing settings.py file. Now we need to override some of them. Let’s do it one by one, to make things clear, what and why we are overriding.
-
-First of all, we need to change DATABASES. So add the following lines:
-
-----
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'yournamexy_polls',
-        'USER': 'yournamexy_polls',
-        'PASSWORD': os.environ['POLLS_DB_PASSWORD'],
-        'HOST': 'localhost',
-    }
-}  
-----
-
-
-(Replace  yournamexy_polls with your own name yor have created in previous step)
-
-It’s not a good idea to hardcode the database password, so we will read it from environment variable.
-
-Upload the file to the server
-
-## Running manage.py on production server
-
-How should we tell Django to use setting-production.py instead of settings.py? All we need is to set an environment variable DJANGO_SETTINGS_MODULE
-
-So run in ssh session:
-
-----
-export DJANGO_SETTINGS_MODULE=mysite.settings-production
-----
-
-
-Remember, we also need to set a variable for a password:
-
-----
-export POLLS_DB_PASSWORD=<your password>
-
-----
-
-(Use a password you have chosen when creating a database)
 
 Now we are ready to run migration in production environment. Run agan:
 
