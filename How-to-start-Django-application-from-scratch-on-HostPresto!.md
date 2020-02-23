@@ -190,7 +190,28 @@ Congratulations! Our first Django application is up and running!
 
 Ok, let's not stop on this. Let's go forward. Let's try admin page: http://start.yourname.xyz
 
-![admin-not-good](images/admin-not-good.png)
+![admin-not-good](images/adminnotgood.png)
+
+It looks like our web application doesn't see .css files. Yes, this is the problem. Luckily, we already installed WhiteNoise package, which will help us with just one line in settings.py. Open settings.py in editor and add one line to MIDDLEWARE section:
+
+    MIDDLEWARE = [
+        'django.middleware.security.SecurityMiddleware',
+        'whitenoise.middleware.WhiteNoiseMiddleware',            #new
+        'django.contrib.sessions.middleware.SessionMiddleware',
+        'django.middleware.common.CommonMiddleware',
+        'django.middleware.csrf.CsrfViewMiddleware',
+        'django.contrib.auth.middleware.AuthenticationMiddleware',
+        'django.contrib.messages.middleware.MessageMiddleware',
+        'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    ]
+
+RESTART the app. Refresh the page:
+
+![admingood](images/admingood.png)
+
+Much better!
+
+This is what WhiteNoise does for us - no need to run collectstatic command. All static files are being served directly from Python server.
 
 
 
