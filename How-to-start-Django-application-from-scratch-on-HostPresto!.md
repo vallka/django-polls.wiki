@@ -258,7 +258,23 @@ start/settings.py
     ...
 
 
-asdasd
+Let's add our new model to admin part. Add these lines to startapp/admin.py
+
+startapp/admin.py
+
+    from django.contrib import admin
+    
+    # Register your models here.
+    from .models import Contact
+    admin.site.register(Contact)
+
+In console, run following commands:
+    python manage.py makemigrations
+    python manage.py migrate
+
+sadsad
+
+
 
 
 
