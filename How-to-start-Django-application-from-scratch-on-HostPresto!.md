@@ -190,7 +190,7 @@ Congratulations! Our first Django application is up and running!
 
 Ok, let's not stop on this. Let's go forward. Let's try admin page: http://start.yourname.xyz
 
-![admin-not-good](images/admin-not-good.png)
+![admin-not-good](images/adminnotgood.png)
 
 
 
