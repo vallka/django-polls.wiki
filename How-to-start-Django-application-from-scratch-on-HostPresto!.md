@@ -92,34 +92,27 @@ Return to cPanel – Setting Python App page.
 You will see that Application startup file and Application Entry point fields are populated now. 
 Application startup file is called passenger_wsgi.py.  Find this file in the root folder of our project. Open it in File Manager. It should look like this:
 
-----
-import os
-import sys
+    import os
+    import sys
+    
+    sys.path.insert(0, os.path.dirname(__file__))
 
-sys.path.insert(0, os.path.dirname(__file__))
-
-def application(environ, start_response):
-    start_response('200 OK', [('Content-Type', 'text/plain')])
-    message = 'It works!\n'
-    version = 'Python %s\n' % sys.version.split()[0]
-    response = '\n'.join([message, version])
-    return [response.encode()]
-----
+    def application(environ, start_response):
+        start_response('200 OK', [('Content-Type', 'text/plain')])
+        message = 'It works!\n'
+        version = 'Python %s\n' % sys.version.split()[0]
+        response = '\n'.join([message, version])
+        return [response.encode()]
 
 We don’t need all this. So delete the content and replace it with the following:
 
-----
-import os
+    import os
+    from django.core.wsgi import get_wsgi_application
+    
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'start.settings')
+    application = get_wsgi_application()
 
-from django.core.wsgi import get_wsgi_application
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysite.settings-production')
-application = get_wsgi_application()
-----
-
-(if you have cloned my GitHub project, you should have a file called  passenger_wsgi.py.sample. It is called .sample on purpose – the system will auto-create this file for us, so initial content would be overwriten anywat. So rename the files or copy-paste the content from  passenger_wsgi.py.sample to  passenger_wsgi.py)
-As you can see,  DJANGO_SETTINGS_MODULE variable is set here. We also need to set out db password. We can do it here as well (what is not a very good idea if we going to check in this file to GitHub), or set up POLLS_DB_PASSWORD variable in cPanel. What we’ll do in Environment variables section of Python Application page. Click ADD VARIABLE, type in  POLLS_DB_PASSWORD and your password, click done. Then click SAVE on top of the page. Finally, click RESTART
-Point your browser to  http://polls.yourname.xyz and refresh page. Most probably you will see:
+Point your browser to  http://start.yourname.xyz and refresh page. Most probably you will see:
 
 ----
 DisallowedHost at /
