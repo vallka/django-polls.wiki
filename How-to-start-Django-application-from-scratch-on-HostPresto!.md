@@ -180,6 +180,29 @@ Reolace it with the following:
 
 RESTART application again
 
+Refresh http://start.yourname.xyz page:
+
+![success](images/django-success.png)
+
+Congratulations! Our first Django application is up and running!
+
+## Further steps
+
+Ok, let's not stop on this. Let's go forward. Let's try admin page: http://start.yourname.xyz
+
+![admin-not-good](images/admin-not-good.png)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ----
