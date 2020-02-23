@@ -124,7 +124,7 @@ It’s not a good idea to hardcode the database password, so we will read it fro
 
 So, return to console and  set a variable for a password:
 
-   export START_DB_PASSWORD=[your password]
+    export START_DB_PASSWORD=[your password]
 
 (Use a password you have chosen when creating a database)
 
@@ -158,23 +158,29 @@ We don’t need all this. So delete the content and replace it with the followin
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'start.settings')
     application = get_wsgi_application()
 
-Point your browser to  http://start.yourname.xyz and refresh page. Most probably you will see:
+Last thing we need to do before attempting to run our new Django site is to set environment variable for db password in Python web application. We did it in a command shell, but we need to do the same for the web server.
 
-----
-DisallowedHost at /
+For this, return to SOFTWARE section in cPanel, go to Setup Python Applicaiton, click on Edit (pencil) icon in a line with our newly created application start.yourname.xyz. In Environment variables section add a variable named START_DB_PASSWORD with your db password. Click SAVE at the top of the page. Click RESTART.
 
-Invalid HTTP_HOST header: 'polls.yourname.xyz'. You may need to add 'polls.yourname.xyz' to ALLOWED_HOSTS.
-----
+Now we are ready to try. Point your browser to  http://start.yourname.xyz and refresh page. Most probably you will see:
 
-Thankfully, the message is very clear. ALLOWED_HOSTS = [] in settings.py, what is fine for development. Now we need to override this settings for production. Open settings-production.py file and add the line:
+    DisallowedHost at /
+    
+    Invalid HTTP_HOST header: 'start.yourname.xyz'. You may need to add 'start.yourname.xyz' to ALLOWED_HOSTS.
 
-----
-ALLOWED_HOSTS = ['polls.yourname.xyz']
-----
+Thankfully, the message is very clear. ALLOWED_HOSTS = [] in settings.py. This default value only alows to run a web app on a localhost. Now we need to change this. Open settings.py file and find the line:
+
+    ALLOWED_HOSTS = []
+
+Reolace it with the following:
+
+    ALLOWED_HOSTS = ['polls.yourname.xyz']
 
 (Replace 'yourname.xyz' with your actual subdomain)
 
 RESTART application again
+
+
 
 ----
 Page not found (404)
