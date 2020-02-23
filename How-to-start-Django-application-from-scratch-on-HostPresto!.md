@@ -180,6 +180,7 @@ Reolace it with the following:
 
 RESTART application again
 
+![success](images/django-success.png)
 
 
 ----
