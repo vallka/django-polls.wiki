@@ -88,7 +88,7 @@ Run the following command:
 
 Now let's try to create an app:
 
-    python manage.py startapp start
+    python manage.py startapp startapp
 
 Most probably, you will get a long list of errors. The very last line contains the actual error, something like this:
 
@@ -106,7 +106,7 @@ Don’t forget newly created password – we’ll need it in a minute.
 
 ## Configuring Django to use MySQL
 
-In file manager, navigate to /home/yournamexy/start.yourname.xyz/start. This subdirectory should contaim settings.py file. Open this file in editor and add the following lines:
+In file manager, navigate to /home/yournamexy/start.yourname.xyz/start. This subdirectory should contaim settings.py file. Open this file in editor and find DATABASES section. Replace the whole section with the following lines:
 
     DATABASES = {
         'default': {
@@ -124,12 +124,13 @@ It’s not a good idea to hardcode the database password, so we will read it fro
 
 So, return to console and  set a variable for a password:
 
-   export START_DB_PASSWORD=<your password>
+   export START_DB_PASSWORD=[your password]
 
 (Use a password you have chosen when creating a database)
 
+Now you should be able to create an application. Run again:
 
-
+    python manage.py startapp startapp
 
 ## Configuring passenger_wsgi.py
 
