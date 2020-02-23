@@ -306,7 +306,7 @@ If we try to run test the usual way:
 
     python manage.py test
 
-Most likely, we will get the error, something like this:
+Most likely, we will get an error, something like this:
 
     Got an error creating the test database: 
     (1044, "Access denied for user 'yournamexy_start'@'localhost' to database 'test_yournamexy_start'")
@@ -335,6 +335,9 @@ Now we can run tests with the following command:
 
 (Don't even think of using the live db for testing - running tests on live will empty all data!)
 
+## Conclusion
+
+In this tutorial we have created a very basic Django application. This application does very little, and even does not have a proper front end, all it has is an admin part. But we discussed very important details, related to specifics of HostPresto! How to set up Python environment, how to switch to MySQL database, how to set up passenger_wsgi.py file and even how to test our application.
 
 
 
