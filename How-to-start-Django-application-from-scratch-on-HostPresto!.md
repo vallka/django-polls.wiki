@@ -213,6 +213,16 @@ Much better!
 
 This is what WhiteNoise does for us - no need to run collectstatic command. All static files are being served directly from Python server.
 
+Next thing we need to migrate the database. We didn't write a single line of code yet, but Django did a lot for us. So let's migrate:
+
+    python manage.py migrate
+
+Let's create a superuser:
+
+    python manage.py createsuperuser
+
+Now you can log in to admin page.
+
 
 
 
