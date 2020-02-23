@@ -239,9 +239,26 @@ startapp/models.py
         surname = models.CharField(max_length=100)
         email = models.EmailField(max_length=100)
 
+We need to update settings.py one more time. We need to add our app, startapp, to INSTALLED_APP
+
+
+start/settings.py
+
+    ...
+    INSTALLED_APPS = [
+        'django.contrib.admin',
+        'django.contrib.auth',
+        'django.contrib.contenttypes',
+        'django.contrib.sessions',
+        'django.contrib.messages',
+        'django.contrib.staticfiles',
+    
+        'startapp',   #new
+    ]
+    ...
+
+
 asdasd
-
-
 
 
 
