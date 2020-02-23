@@ -186,6 +186,25 @@ Refresh http://start.yourname.xyz page:
 
 Congratulations! Our first Django application is up and running!
 
+## Further steps
+
+Ok, let's not stop on this. Let's go forward. Let's try admin page: http://start.yourname.xyz
+
+![](images/admin-not-good.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ----
 Page not found (404)
 Request Method: 	GET
