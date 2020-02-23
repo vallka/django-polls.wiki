@@ -205,7 +205,13 @@ It looks like our web application doesn't see .css files. Yes, this is the probl
         'django.middleware.clickjacking.XFrameOptionsMiddleware',
     ]
 
+RESTART the app. Refresh the page:
 
+![admingood](images/admingood.png)
+
+Much better!
+
+This is what WhiteNoise does for us - no need to run collectstatic command. All static files are being served directly from Python server.
 
 
 
