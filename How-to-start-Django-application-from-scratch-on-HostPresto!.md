@@ -281,7 +281,7 @@ RESTART the app and login to admin interface, using credentials you supplied to 
 
 ![admin](images/admin.png)
 
-In this tutorial I won't go further into creating views, forms and other common stuff. All this is common to any hosting provider, so you may find tons of usefull tutorials in the Internet. Instead, I'd like to pay some attention on details, specific for HostPresto. Namely, testing.
+In this tutorial I won't go further into creating views, forms and other common stuff. All this is common to any hosting provider, so you may find tons of usefull tutorials in the Internet. Instead, I'd like to pay some attention to details, specific for HostPresto. Namely, testing.
 
 ## Testing our app
 
@@ -302,9 +302,38 @@ startapp/tests.py
             self.assertNotEqual(contact.id, None,'id is autocreated')
             self.assertEqual(len(Contact.objects.all()),1,'Exactly 1 record in db after save')
 
+If we try to run test the usual way:
 
+    python manage.py test
 
+Most likely, we will get the error, something like this:
 
+    Got an error creating the test database: 
+    (1044, "Access denied for user 'yournamexy_start'@'localhost' to database 'test_yournamexy_start'")
+
+This is because Django tries to create a new database for testing, and our database user do not have enough rights to create another database on MySQL server. Ok, we can create an empty database in cPanel MySQL Databases and use parameter --keepdb, but there is another problem: cPanel requires that database name starts with 'yournamexy_'. We cannot prepend 'test_' to the name.
+
+Ok, there are still possibilities. Let's create a database with a name 'yournamexy_start_test'. This is allowed. How should we tell Django to use this name? We need to edit startapp/settings.py one more time and add an option to DATABASES section:
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': 'yournamexy_start',
+            'USER': 'yournamexy_start',
+            'PASSWORD': os.environ['START_DB_PASSWORD'],
+            'HOST': 'localhost',
+
+            'TEST': {
+                'NAME': 'yournamexy_start_test',
+            }
+        }
+    }  
+
+Now we can run tests with the following command:
+
+    python manage.py test --keepdb
+
+(Don't even think of using the live db for testing - running tests on live will empty all data!)
 
 
 
