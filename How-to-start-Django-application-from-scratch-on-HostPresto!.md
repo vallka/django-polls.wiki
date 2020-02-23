@@ -87,8 +87,8 @@ Run the following command:
 (Please notice the dot at the end of command. This dot tells django-admin to create a project in the current directory. Otherwise it will create a subdirectory 'start' in the current directory - this is not what we want.)
 
 
-
-
+# Creating an app
+    python manage.py startapp start
 #
 #
 #
