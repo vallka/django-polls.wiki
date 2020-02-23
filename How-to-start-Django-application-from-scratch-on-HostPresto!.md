@@ -281,286 +281,31 @@ RESTART the app and login to admin interface, using credentials you supplied to 
 
 ![admin](images/admin.png)
 
+In this tutorial I won't go further into creating views, forms and other common stuff. All this is common to any hosting provider, so you may find tons of usefull tutorials in the Internet. Instead, I'd like to pay some attention on details, specific for HostPresto. Namely, testing.
 
+## Testing our app
 
+Lets create a very simple test in startapp/tests.py
 
+startapp/tests.py
 
+    from django.test import TestCase
+    
+    # Create your tests here.
+    from .models import Contact
+    
+    class ContactModelTests(TestCase):    
+        def test_contact_save(self):
+            contact = Contact()
+            contact.save()
+    
+            self.assertNotEqual(contact.id, None,'id is autocreated')
+            self.assertEqual(len(Contact.objects.all()),1,'Exactly 1 record in db after save')
 
 
 
 
 
-
-
-
-----
-Page not found (404)
-Request Method: 	GET
-Request URL: 	http://polls.yourname.xyz/
-----
-
-Ok, this is expected. Remember, this is no ‘/’ path defined in urlpatterns in urls.py (unless you have added it of course). Navigate to  http://polls.yourname.xyz/polls - 
-
-----
-No polls are available. 
-----
-
-This is exactly what we expected to see. Navigate to 
-
-http://polls.vallka.xyz/admin
-
-You can log in using superuser username and password and create some polls now.
-
-
-# Creating an app
-    python manage.py startapp start
-#
-#
-#
-#
-#
-#
-#
-
-
-
-
-
-
-
-
-
-
-## Uploading project files.
-
-To upload files we will use any FTP client. You can find all needed information (FTP host, port, credentials) in FILES – FTP Accounts section of cPanel. Remember to use cPanel username and password (the ones you can find on your Welcome email), not HostPresto! Client area email/password. (You can also connect via SFTP using the same sPanel credentials. Please notice that you need to use port 88 for SFTP, not standard port 22. ) You can even use cPanel File Manage to upload files, but this is too cumbersome, in my opinion.
-
-Navigate to newly created directory polls.yourname.xyz. This will be the root directory for our project, corresponding to ‘outer mysite/’ directory mentioned in Django Polls tutorial. Upload the whole structure here. (Ensure that manage.py file resides directly in polls.yourname.xyz directory)
-
-We will need requirements.txt file which should also live in root project directory -  polls.yourname.xyz. Most probably you already have this file in you project directory on your local machine, so it is already uploaded to the server. But if there is no such file, you need to create it. For this, go to your project directory on your local machine, activate your project virtual environment (running command source /path/to/ENV/bin/activate or similar method), then run command:
-
-----
-pip freeze >  requirements.txt
-
-----
-
-This will create requirements.txt file. The content if this file should look something like this:
-
-----
-asgiref==3.2.3
-Django==3.0
-pytz==2019.3
-sqlparse==0.3.0
-----
-
-Numbers may differ, there may be more lines. It shouldn’t matter for now.
-
-Upload this file to root project directory (polls.yourname.xyz) if it is not already there.
-
-
-
-Now we can install python packages needed for the project. Remember, we have a list in  requirements.txt file. Run the following command:
-----
-pip install -r requirements.txt
-----
-
-After some busy work of the system, all needed packages are installed.
-
-## First attempt to run
-
-You should already know that first we need to (re)create a database. For this, as you know, the following command needed:
-
-----
-python manage.py migrate
-----
-
-
-## Creating settings-production.py file 
-
-Now we have to alter our settings.py file – change SQlite database with MySQL. How will we do it?
-
-Updating the settings.py file itself is not a good idea. Yes, we can do it, directly on the server, but we won’t be able to use this file on a local computer. How to solve it? Usually a project has two or more settings.py files – one for dev server, one for production, possibly one for staging server. We will create a second file for production -  let’s call it settings-production.py
-
-I recommend to do it on your local machine and upload it on the server afterwards. So navigate ‘inner mysite/’ directory on you local machine. File settings.py should be there. Alongside this file create a new file settings-production.py. Put the following line at the top of the file:
-
-----
-from . settings import *
-----
-
-
-We simply import all settings from our existing settings.py file. Now we need to override some of them. Let’s do it one by one, to make things clear, what and why we are overriding.
-
-Now we are ready to run migration in production environment. Run agan:
-
-----
-python manage.py migrate
-
-----
-
-Now it should finish successfully.
-
-(You may found out that it ended with error - complaining that 'package mysqlclient not found'. In this case you simple need to install needed package:
-
-----
-pip install mysqlclient
-----
-
-)
-
-Create a superuser:
-
-----
-python manage.py createsuperuser
-----
-
-Now we need to finish configuring the Python applications
-
-== Static Files
-
-Ok, everything seems to be working now... but where is my background? And the admin panel looks like it lost all css styles... In fact it did.
-
-Remember, .css, .js, image files are not served by default by Django on production server. They are on local development server, but to use them on production a few more steps needed. Actually, there are two ways to add static files to production website – an easy one and... not so easy one, but recommended by Django and supported out of box.
-
-Let’s start with the second one, more complicated default Django way. This will give us more understanding of Django.
-
-According to Django philosophy, all static files must be placed to another webserver. Let’s simulate this another webserver with a second subdomain. Let’s create a subdomain called ‘polls-static’. On cPanel, go to cPanel and click on Subdomains in DOMAINS section. Enter ‘polls-static’ into Subdomain field. Select your main domain (youname.xyz) from Domain dropdown. Accept the auto populated value for subdomain root - ‘polls-static.yourname.xyz’. Click Create.
-
-Now we have a separate subdomain where we will put out static files. Open settings-production.py in File Manager – Edit file and add two lines:
-
-----
-STATIC_ROOT = '/home/yournamexy/polls-static.yourname.xyz/'
-STATIC_URL = 'http://polls-static.yourname.xyz/'
-----
-
-
-You may remember that settings.py already contains a line:
-
-----
-STATIC_URL = '/static/'
-----
-
-In settings-production.py we have overridden this value with a new one. STATIC_ROOT is a new setting, we didn’t have it at development, as it wasn't needed.
-
-Now go to SSH terminal. If you logged of, log back in. Important! Do not forget activate and cd into you virtual environment and export environment variables:
-
-----
-source /home/younamexy/virtualenv/polls.youname.xyz/3.7/bin/activate && cd /home/vallkaxy/polls.yourname.xyz
-export DJANGO_SETTINGS_MODULE=mysite.settings-production
-
-export POLLS_DB_PASSWORD=<your password>
-----
-
-These commands are saved in bash history, so it will be easy to repeat them. (You may add them to your .bashrc if you want them to be executed automatically upon log on)
-
-Now run the following command:
-
-----
-python manage.py collectstatic
-----
-
-Type 'yes' if prompted
-
-
-After a while you will see:
-
-----
-132 static files copied to '/home/yournamexy/polls-static.yourname.xyz'
-----
-
-
-All static files from different subdirectories of polls project (including admin files) are now copied  to  '/home/yournamexy/polls-static.yourname.xyz/' directory. You can open it in File Manager and see it.
-
-Now restart application on Python Application page
-
-Refresh polls.yourname.xyz/polls and  polls.yourname.xyz/admin
-
-Now all should be displayed exactly as it was on your local development server.
-
-Look ar page source of /polls/ page. You may find a line:
-
-----
-<link rel="stylesheet" type="text/css" href="http://polls-static.yourname.xyz/polls/style.css">
-----
-If you have worked on local development server, you may recall that the same line looked like this:
-----
-<link rel="stylesheet" type="text/css" href="/static/polls/style.css">
-----
-
-You see, now, on production, style.css file (and other static files) is server from different subdomain.
-
-This is how it supposed to work with Django by default. 
-
-However, there is a simpler way.
-
-== Using WhiteNoise package for serving static files
-
-All this additional setup with additional polls-static subdomain was required because Django wants us to put Python code and static files on separate webservers – in the sake of efficiency. However, in our case, these two subdomains are still served by the same webserver. So why all these additional efforts?
-
-Luckily, adding one more package -   WhiteNoise – allows to reduce a headache. Go to ssh terminal and run:
-
-----
-pip install whitenoise
-----
-
-Next, edit settings.py – not settings-production.py, the main  settings.py file. WhiteNoise works equally well in development and production environments. Add a line to MIDDLEWARE:
-
-----
-MIDDLEWARE = [
- 'django.middleware.security.SecurityMiddleware',
- 'whitenoise.middleware.WhiteNoiseMiddleware',  # new
- 'django.contrib.sessions.middleware.SessionMiddleware',
- 'django.middleware.common.CommonMiddleware',
- 'django.middleware.csrf.CsrfViewMiddleware',
- 'django.contrib.auth.middleware.AuthenticationMiddleware',
- 'django.contrib.messages.middleware.MessageMiddleware',
- 'django.middleware.clickjacking.XFrameOptionsMiddleware',
-]
-----
-
-(it should be placed directly after 'django.middleware.security.SecurityMiddleware' according to WhiteNoise documentation)
-
-Add this line at the end of the file, after STATIC_URL:
-
-----
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-----
-
-‘staticfiles’ is a special name, known to WhiteNoise
-
-Now comment out (or simply delete) the two lines in  settings-production.py we added previously:
-
-----
-#STATIC_ROOT = '/home/yourname/polls-static.yourname.xyz/'
-#STATIC_URL = 'http://polls-static.yourname.xyz/'
-----
-
-We don’t need them any more.
-
-In ssh terminal, run collectstatic again:
-
-----
-python manage.py collectstatic
-----
-
-Restart application and refresh application pages. Now you will see the same working application, and references to static files in page source will look exactly as on development server, e.g.:
-
-----
-<link rel="stylesheet" type="text/css" href="/static/polls/style.css">
-----
-
-But don’t think that WhiteNoise package is for simplifying stuff only. If you really need it, with just a few configuration variables you can set up your static files on different server, as before, or on cloud storage or CDN. So it can be benefitial for performance also if set up accordingly.
-
-== One last step
-
-On production server, we shouldn't forget to switch DEBUG off. So add the final line to settings-production.py:
-
-----
-DEBUG = False
-----
-
-All done.
-
-We won’t go further in this tutorial. Now we have successfully deployed our application on HostPresto! Server, and learned two different methods of serving static files.
 
 
 
