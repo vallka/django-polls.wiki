@@ -238,6 +238,10 @@ startapp/models.py
         forename = models.CharField(max_length=100)
         surname = models.CharField(max_length=100)
         email = models.EmailField(max_length=100)
+    
+        def __str__(self):
+            return f"{self.forename} {self.surname}: {self.email}"
+
 
 We need to update settings.py one more time. We need to add our app, startapp, to INSTALLED_APP
 
@@ -273,9 +277,9 @@ In console, run following commands:
     python manage.py makemigrations
     python manage.py migrate
 
-sadsad
+RESTART the app and login to admin interface, using credentials you supplied to createsuperuser command
 
-
+![admin](images/admin.png)
 
 
 
