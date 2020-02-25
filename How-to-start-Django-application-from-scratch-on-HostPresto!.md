@@ -376,5 +376,6 @@ In this tutorial, we have created a very basic Django application. This applicat
 
 Probably, using a remote server as a development server is not a very good idea. It would be better to install Python and all development tools locally and only use the remote server as a test or production environment.
 
+All files can be found here:
 
-
+[https://github.com/vallka/django-start](https://github.com/vallka/django-start)
