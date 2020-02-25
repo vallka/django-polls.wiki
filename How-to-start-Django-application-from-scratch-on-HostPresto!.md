@@ -132,6 +132,8 @@ Now you should be able to create an application. Run again:
 
     python manage.py startapp startapp
 
+(Now I realised that I have choosen a bad name for my app - 'startapp'. startapp is also a command in manage.py, so it is unclear what is what in the above command. Much better woulf be to name the app, say, 'first_app', and the command to create such app will be: 'python manage.py startapp first_app')
+
 ## Configuring passenger_wsgi.py
 
 Return to cPanel – Setting Python App page. 
